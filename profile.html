@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora – My Profile</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nexora-navbar">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <a href="index.html" class="brand-name">Nexora</a>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="groups.html" class="nav-link">Groups</a>
+        <a href="profile.html" class="nav-link active">Profile</a>
+        <a href="login.html" class="btn-outline-custom ms-2" style="font-size:0.9rem;padding:5px 14px;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="root"></div>
+
+  <footer class="nexora-footer">
+    <div class="container">
+      <strong style="color:var(--primary);">Nexora</strong> &nbsp;|&nbsp; College Collaboration Platform
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Sample profile data
+    const initialProfile = {
+      name: "Riya Sharma",
+      email: "riya.sharma@college.ac.in",
+      rollNo: "21CS047",
+      branch: "Computer Science Engineering",
+      year: "3rd Year",
+      cgpa: "8.4",
+      phone: "9876543210",
+      bio: "Hey! I'm a 3rd year CSE student who loves coding, hackathons, and building cool stuff.",
+      skills: ["Python", "React", "Machine Learning", "Data Structures", "HTML/CSS"],
+      hobbies: ["Reading", "Photography", "Chess", "Badminton"],
+      achievements: [
+        "🏆 1st place – College Hackathon 2024",
+        "📜 Certificate – Google Cloud Fundamentals",
+        "🥈 2nd place – Coding Contest, TechFest 2023"
+      ],
+      groups: ["DBMS Project Group", "AI Club", "Smart India Hackathon Team"]
+    };
+
+    function ProfilePage() {
+      const [profile, setProfile] = useState(initialProfile);
+      const [editing, setEditing] = useState(false);
+      const [editData, setEditData] = useState({...initialProfile});
+      const [activeTab, setActiveTab] = useState("overview");
+      const [newSkill, setNewSkill] = useState("");
+      const [newHobby, setNewHobby] = useState("");
+      const [newAchievement, setNewAchievement] = useState("");
+
+      function handleSave() {
+        setProfile({...editData});
+        setEditing(false);
+      }
+
+      function handleCancel() {
+        setEditData({...profile});
+        setEditing(false);
+      }
+
+      function addSkill() {
+        if (newSkill.trim()) {
+          setEditData({...editData, skills: [...editData.skills, newSkill.trim()]});
+          setNewSkill("");
+        }
+      }
+
+      function removeSkill(i) {
+        setEditData({...editData, skills: editData.skills.filter((_, idx) => idx !== i)});
+      }
+
+      function addHobby() {
+        if (newHobby.trim()) {
+          setEditData({...editData, hobbies: [...editData.hobbies, newHobby.trim()]});
+          setNewHobby("");
+        }
+      }
+
+      function removeHobby(i) {
+        setEditData({...editData, hobbies: editData.hobbies.filter((_, idx) => idx !== i)});
+      }
+
+      function addAchievement() {
+        if (newAchievement.trim()) {
+          setEditData({...editData, achievements: [...editData.achievements, newAchievement.trim()]});
+          setNewAchievement("");
+        }
+      }
+
+      function removeAchievement(i) {
+        setEditData({...editData, achievements: editData.achievements.filter((_, idx) => idx !== i)});
+      }
+
+      const initials = profile.name.split(" ").map(w => w[0]).join("").toUpperCase();
+
+      return (
+        <div className="container py-4">
+          <div className="row g-4">
+
+            {/* Left sidebar */}
+            <div className="col-md-4 col-lg-3">
+              <div className="profile-header-card">
+                <div className="profile-avatar">{initials}</div>
+                <h4>{profile.name}</h4>
+                <p>{profile.branch}</p>
+                <p>{profile.year} &nbsp;|&nbsp; {profile.rollNo}</p>
+                <p style={{fontSize:"0.82rem"}}>{profile.email}</p>
+                {!editing && (
+                  <button
+                    className="btn-primary-custom mt-3 w-100 text-center"
+                    style={{display:"block", padding:"8px"}}
+                    onClick={() => setEditing(true)}
+                  >
+                    ✏️ Edit Profile
+                  </button>
+                )}
+              </div>
+
+              {/* Quick stats */}
+              <div className="nexora-card mt-3">
+                <div className="d-flex justify-content-between mb-2">
+                  <span style={{fontSize:"0.88rem",color:"var(--text-muted)"}}>CGPA</span>
+                  <span style={{fontWeight:600,color:"var(--primary)"}}>{profile.cgpa}</span>
+                </div>
+                <div className="d-flex justify-content-between mb-2">
+                  <span style={{fontSize:"0.88rem",color:"var(--text-muted)"}}>Groups</span>
+                  <span style={{fontWeight:600,color:"var(--primary)"}}>{profile.groups.length}</span>
+                </div>
+                <div className="d-flex justify-content-between mb-2">
+                  <span style={{fontSize:"0.88rem",color:"var(--text-muted)"}}>Skills</span>
+                  <span style={{fontWeight:600,color:"var(--primary)"}}>{profile.skills.length}</span>
+                </div>
+                <div className="d-flex justify-content-between">
+                  <span style={{fontSize:"0.88rem",color:"var(--text-muted)"}}>Achievements</span>
+                  <span style={{fontWeight:600,color:"var(--primary)"}}>{profile.achievements.length}</span>
+                </div>
+              </div>
+
+              {/* Groups quick list */}
+              <div className="nexora-card">
+                <div style={{fontWeight:600,marginBottom:"10px"}}>My Groups</div>
+                {profile.groups.map((g, i) => (
+                  <div key={i} style={{fontSize:"0.88rem",padding:"5px 0",borderBottom:"1px solid #dee2e6",color:"var(--text-dark)"}}>
+                    👥 <a href="group-detail.html" style={{color:"var(--primary)",textDecoration:"none"}}>{g}</a>
+                  </div>
+                ))}
+                <a href="groups.html" className="btn-outline-custom mt-3 w-100 text-center" style={{display:"block",padding:"7px",fontSize:"0.85rem"}}>
+                  View All Groups
+                </a>
+              </div>
+            </div>
+
+            {/* Main content */}
+            <div className="col-md-8 col-lg-9">
+
+              {!editing ? (
+                <>
+                  {/* Tabs */}
+                  <ul className="nav nexora-tabs mb-3">
+                    {["overview","skills","achievements"].map(tab => (
+                      <li className="nav-item" key={tab}>
+                        <button
+                          className={"nav-link " + (activeTab === tab ? "active" : "")}
+                          onClick={() => setActiveTab(tab)}
+                          style={{background:"none",border:"none"}}
+                        >
+                          {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {activeTab === "overview" && (
+                    <>
+                      <div className="nexora-card">
+                        <h6 className="fw-bold mb-2">About Me</h6>
+                        <p style={{color:"var(--text-muted)",fontSize:"0.95rem",marginBottom:0}}>{profile.bio}</p>
+                      </div>
+
+                      <div className="nexora-card">
+                        <h6 className="fw-bold mb-3">Academic Details</h6>
+                        <div className="row g-2">
+                          <div className="col-6 col-md-4">
+                            <div style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>Branch</div>
+                            <div style={{fontWeight:500,fontSize:"0.9rem"}}>{profile.branch}</div>
+                          </div>
+                          <div className="col-6 col-md-4">
+                            <div style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>Year</div>
+                            <div style={{fontWeight:500,fontSize:"0.9rem"}}>{profile.year}</div>
+                          </div>
+                          <div className="col-6 col-md-4">
+                            <div style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>Roll No.</div>
+                            <div style={{fontWeight:500,fontSize:"0.9rem"}}>{profile.rollNo}</div>
+                          </div>
+                          <div className="col-6 col-md-4">
+                            <div style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>CGPA</div>
+                            <div style={{fontWeight:500,fontSize:"0.9rem"}}>{profile.cgpa}</div>
+                          </div>
+                          <div className="col-6 col-md-4">
+                            <div style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>Email</div>
+                            <div style={{fontWeight:500,fontSize:"0.9rem",wordBreak:"break-all"}}>{profile.email}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="nexora-card">
+                        <h6 className="fw-bold mb-2">Hobbies</h6>
+                        <div>
+                          {profile.hobbies.map((h, i) => (
+                            <span key={i} className="badge-skill">{h}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {activeTab === "skills" && (
+                    <div className="nexora-card">
+                      <h6 className="fw-bold mb-3">Skills</h6>
+                      {profile.skills.map((s, i) => (
+                        <div key={i} style={{
+                          display:"flex", alignItems:"center", justifyContent:"space-between",
+                          padding:"10px 0", borderBottom:"1px solid #dee2e6"
+                        }}>
+                          <span style={{fontWeight:500}}>{s}</span>
+                          <span className="badge-skill">✔ Added</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {activeTab === "achievements" && (
+                    <div className="nexora-card">
+                      <h6 className="fw-bold mb-3">Achievements</h6>
+                      {profile.achievements.map((a, i) => (
+                        <div key={i} style={{
+                          padding:"10px 0", borderBottom:"1px solid #dee2e6",
+                          fontSize:"0.95rem"
+                        }}>
+                          {a}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                /* EDIT FORM */
+                <div className="nexora-card">
+                  <h5 className="fw-bold mb-3">Edit Profile</h5>
+
+                  <div className="row g-3 mb-3">
+                    <div className="col-md-6">
+                      <label className="form-label">Full Name</label>
+                      <input className="form-control" value={editData.name}
+                        onChange={e => setEditData({...editData, name:e.target.value})} />
+                    </div>
+                    <div className="col-md-6">
+                      <label className="form-label">CGPA</label>
+                      <input className="form-control" value={editData.cgpa}
+                        onChange={e => setEditData({...editData, cgpa:e.target.value})} />
+                    </div>
+                    <div className="col-md-6">
+                      <label className="form-label">Branch</label>
+                      <select className="form-select" value={editData.branch}
+                        onChange={e => setEditData({...editData, branch:e.target.value})}>
+                        <option>Computer Science Engineering</option>
+                        <option>Electronics & Communication</option>
+                        <option>Mechanical Engineering</option>
+                        <option>Civil Engineering</option>
+                        <option>Information Technology</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div className="col-md-6">
+                      <label className="form-label">Year</label>
+                      <select className="form-select" value={editData.year}
+                        onChange={e => setEditData({...editData, year:e.target.value})}>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                      </select>
+                    </div>
+                    <div className="col-12">
+                      <label className="form-label">Bio</label>
+                      <textarea className="form-control" rows="3" value={editData.bio}
+                        onChange={e => setEditData({...editData, bio:e.target.value})}></textarea>
+                    </div>
+                  </div>
+
+                  {/* Skills edit */}
+                  <div className="mb-3">
+                    <label className="form-label fw-bold">Skills</label>
+                    <div className="mb-2">
+                      {editData.skills.map((s, i) => (
+                        <span key={i} className="badge-skill" style={{cursor:"pointer"}} onClick={() => removeSkill(i)}>
+                          {s} &times;
+                        </span>
+                      ))}
+                    </div>
+                    <div className="d-flex gap-2">
+                      <input className="form-control" placeholder="Add a skill" value={newSkill}
+                        onChange={e => setNewSkill(e.target.value)}
+                        onKeyDown={e => e.key === "Enter" && addSkill()} />
+                      <button className="btn-outline-custom" style={{whiteSpace:"nowrap",padding:"8px 16px"}} onClick={addSkill}>+ Add</button>
+                    </div>
+                    <div className="form-text">Click on a skill to remove it.</div>
+                  </div>
+
+                  {/* Hobbies edit */}
+                  <div className="mb-3">
+                    <label className="form-label fw-bold">Hobbies</label>
+                    <div className="mb-2">
+                      {editData.hobbies.map((h, i) => (
+                        <span key={i} className="badge-skill" style={{cursor:"pointer"}} onClick={() => removeHobby(i)}>
+                          {h} &times;
+                        </span>
+                      ))}
+                    </div>
+                    <div className="d-flex gap-2">
+                      <input className="form-control" placeholder="Add a hobby" value={newHobby}
+                        onChange={e => setNewHobby(e.target.value)}
+                        onKeyDown={e => e.key === "Enter" && addHobby()} />
+                      <button className="btn-outline-custom" style={{whiteSpace:"nowrap",padding:"8px 16px"}} onClick={addHobby}>+ Add</button>
+                    </div>
+                  </div>
+
+                  {/* Achievements edit */}
+                  <div className="mb-4">
+                    <label className="form-label fw-bold">Achievements</label>
+                    <div className="mb-2">
+                      {editData.achievements.map((a, i) => (
+                        <div key={i} style={{
+                          display:"flex", alignItems:"center", justifyContent:"space-between",
+                          padding:"6px 0", borderBottom:"1px solid #dee2e6", fontSize:"0.9rem"
+                        }}>
+                          <span>{a}</span>
+                          <button onClick={() => removeAchievement(i)}
+                            style={{background:"none",border:"none",color:"#e53935",cursor:"pointer",fontSize:"1rem"}}>
+                            &times;
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="d-flex gap-2">
+                      <input className="form-control" placeholder="Add an achievement" value={newAchievement}
+                        onChange={e => setNewAchievement(e.target.value)}
+                        onKeyDown={e => e.key === "Enter" && addAchievement()} />
+                      <button className="btn-outline-custom" style={{whiteSpace:"nowrap",padding:"8px 16px"}} onClick={addAchievement}>+ Add</button>
+                    </div>
+                  </div>
+
+                  <div className="d-flex gap-3">
+                    <button className="btn-primary-custom" style={{padding:"9px 24px"}} onClick={handleSave}>Save Changes</button>
+                    <button className="btn-outline-custom" style={{padding:"9px 24px"}} onClick={handleCancel}>Cancel</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<ProfilePage />);
+  </script>
+
+</body>
+</html>

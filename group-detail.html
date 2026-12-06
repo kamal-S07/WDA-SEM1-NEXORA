@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora – Group Detail</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nexora-navbar">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <a href="index.html" class="brand-name">Nexora</a>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="groups.html" class="nav-link active">Groups</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="login.html" class="btn-outline-custom ms-2" style="font-size:0.9rem;padding:5px 14px;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="root"></div>
+
+  <footer class="nexora-footer">
+    <div class="container">
+      <strong style="color:var(--primary);">Nexora</strong> &nbsp;|&nbsp; College Collaboration Platform
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useRef, useEffect } = React;
+
+    const groupInfo = {
+      name: "DBMS Project Group",
+      subject: "Database Management Systems",
+      prof: "Prof. Meena Sharma",
+      type: "project",
+      leader: "Riya Sharma",
+      deadline: "Dec 10, 2024",
+      desc: "Working on a mini ERP system as part of the DBMS course project. Each member handles one module.",
+      members: [
+        { name: "Riya Sharma", roll: "21CS047", status: "Leader", submitted: true, task: "Database Design & ER Diagram" },
+        { name: "Amit Verma", roll: "21CS031", status: "Member", submitted: true, task: "Frontend UI (React)" },
+        { name: "Priya Nair", roll: "21CS052", status: "Member", submitted: false, task: "Backend API (Node.js)" },
+        { name: "Sahil Joshi", roll: "21CS041", status: "Member", submitted: false, task: "Report Writing & PPT" },
+      ]
+    };
+
+    const initialTasks = [
+      { id: 1, name: "Database Design & ER Diagram", assignedTo: "Riya Sharma", deadline: "Nov 28, 2024", done: true, file: "er_diagram.pdf" },
+      { id: 2, name: "Frontend UI (React)", assignedTo: "Amit Verma", deadline: "Dec 2, 2024", done: true, file: "frontend.zip" },
+      { id: 3, name: "Backend API (Node.js)", assignedTo: "Priya Nair", deadline: "Dec 5, 2024", done: false, file: null },
+      { id: 4, name: "Report Writing & PPT", assignedTo: "Sahil Joshi", deadline: "Dec 8, 2024", done: false, file: null },
+    ];
+
+    const initialMessages = [
+      { id: 1, author: "Riya Sharma", text: "Hey everyone! I've uploaded the ER diagram. Please check it.", time: "10:14 AM", own: true },
+      { id: 2, author: "Amit Verma", text: "Looks good Riya! I'll start the frontend part today.", time: "10:20 AM", own: false },
+      { id: 3, author: "Priya Nair", text: "I need 2 more days for the API — running into some issues with authentication.", time: "11:05 AM", own: false },
+      { id: 4, author: "Sahil Joshi", text: "No worries Priya, let us know if you need help. I'll work on the report outline meanwhile.", time: "11:30 AM", own: false },
+      { id: 5, author: "Riya Sharma", text: "Sure! Deadline is Dec 10 so we still have time. Let's sync tomorrow.", time: "12:00 PM", own: true },
+    ];
+
+    function GroupDetailPage() {
+      const [activeTab, setActiveTab] = useState("chat");
+      const [messages, setMessages] = useState(initialMessages);
+      const [tasks, setTasks] = useState(initialTasks);
+      const [chatInput, setChatInput] = useState("");
+      const [showAddTask, setShowAddTask] = useState(false);
+      const [newTask, setNewTask] = useState({ name:"", assignedTo:"", deadline:"" });
+      const chatEndRef = useRef(null);
+
+      useEffect(() => {
+        if (chatEndRef.current) {
+          chatEndRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+      }, [messages, activeTab]);
+
+      function sendMessage() {
+        const text = chatInput.trim();
+        if (!text) return;
+        setMessages([...messages, {
+          id: messages.length + 1,
+          author: "Riya Sharma",
+          text,
+          time: new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}),
+          own: true
+        }]);
+        setChatInput("");
+      }
+
+      function markDone(id) {
+        setTasks(tasks.map(t => t.id === id ? {...t, done: true} : t));
+      }
+
+      function addTask(e) {
+        e.preventDefault();
+        if (!newTask.name || !newTask.assignedTo || !newTask.deadline) return;
+        setTasks([...tasks, {
+          id: tasks.length + 1,
+          name: newTask.name,
+          assignedTo: newTask.assignedTo,
+          deadline: newTask.deadline,
+          done: false,
+          file: null
+        }]);
+        setNewTask({ name:"", assignedTo:"", deadline:"" });
+        setShowAddTask(false);
+      }
+
+      const doneCount = tasks.filter(t => t.done).length;
+      const progressPct = Math.round((doneCount / tasks.length) * 100);
+
+      const initials = name => name.split(" ").map(w => w[0]).join("").toUpperCase();
+
+      return (
+        <div className="container py-4">
+
+          {/* Breadcrumb */}
+          <div style={{fontSize:"0.85rem",color:"var(--text-muted)",marginBottom:"12px"}}>
+            <a href="groups.html" style={{color:"var(--primary)",textDecoration:"none"}}>← Back to Groups</a>
+          </div>
+
+          {/* Group Header */}
+          <div className="nexora-card mb-3">
+            <div className="d-flex flex-wrap gap-3 align-items-start justify-content-between">
+              <div>
+                <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
+                  <span className="group-type-badge type-project">Project</span>
+                  <span style={{fontSize:"0.82rem",color:"var(--text-muted)"}}>
+                    👑 Leader: {groupInfo.leader}
+                  </span>
+                </div>
+                <h4 className="fw-bold mb-1">{groupInfo.name}</h4>
+                <p style={{color:"var(--text-muted)",fontSize:"0.9rem",marginBottom:"6px"}}>
+                  {groupInfo.subject} &nbsp;·&nbsp; {groupInfo.prof}
+                </p>
+                <p style={{fontSize:"0.9rem",marginBottom:0}}>{groupInfo.desc}</p>
+              </div>
+              <div className="text-end">
+                <span className="deadline-badge" style={{fontSize:"0.85rem"}}>
+                  ⏰ Deadline: {groupInfo.deadline}
+                </span>
+                <div style={{marginTop:"10px",fontSize:"0.82rem",color:"var(--text-muted)"}}>
+                  {groupInfo.members.length} members
+                </div>
+              </div>
+            </div>
+
+            {/* Progress bar */}
+            <div className="mt-3">
+              <div className="d-flex justify-content-between" style={{fontSize:"0.82rem",marginBottom:"4px"}}>
+                <span style={{color:"var(--text-muted)"}}>Task Progress</span>
+                <span style={{color:"var(--primary)",fontWeight:600}}>{doneCount}/{tasks.length} done</span>
+              </div>
+              <div style={{background:"#dee2e6",borderRadius:"10px",height:"8px"}}>
+                <div style={{
+                  width: progressPct + "%",
+                  background:"var(--primary)",
+                  height:"8px",
+                  borderRadius:"10px",
+                  transition:"width 0.4s"
+                }}></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Tabs */}
+          <ul className="nav nexora-tabs mb-4">
+            {[
+              {key:"chat", label:"💬 Chat"},
+              {key:"tasks", label:"📋 Tasks"},
+              {key:"members", label:"👥 Members"},
+            ].map(tab => (
+              <li className="nav-item" key={tab.key}>
+                <button
+                  className={"nav-link " + (activeTab === tab.key ? "active" : "")}
+                  onClick={() => setActiveTab(tab.key)}
+                  style={{background:"none",border:"none"}}
+                >
+                  {tab.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {/* CHAT TAB */}
+          {activeTab === "chat" && (
+            <div className="nexora-card">
+              <div className="chat-box mb-3">
+                {messages.map(m => (
+                  <div key={m.id} className={"chat-message" + (m.own ? " own" : "")}>
+                    <div className="msg-author">{m.author}</div>
+                    <div className="msg-bubble">{m.text}</div>
+                    <div style={{fontSize:"0.72rem",color:"#aaa",marginTop:"2px"}}>{m.time}</div>
+                  </div>
+                ))}
+                <div ref={chatEndRef}></div>
+              </div>
+              <div className="d-flex gap-2">
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Type a message..."
+                  value={chatInput}
+                  onChange={e => setChatInput(e.target.value)}
+                  onKeyDown={e => e.key === "Enter" && sendMessage()}
+                />
+                <button
+                  className="btn-primary-custom"
+                  style={{whiteSpace:"nowrap",padding:"8px 18px"}}
+                  onClick={sendMessage}
+                >
+                  Send
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* TASKS TAB */}
+          {activeTab === "tasks" && (
+            <div>
+              <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div style={{fontSize:"0.9rem",color:"var(--text-muted)"}}>
+                  {doneCount} of {tasks.length} tasks completed
+                </div>
+                <button
+                  className="btn-primary-custom"
+                  style={{padding:"7px 16px",fontSize:"0.88rem"}}
+                  onClick={() => setShowAddTask(!showAddTask)}
+                >
+                  + Add Task
+                </button>
+              </div>
+
+              {showAddTask && (
+                <form onSubmit={addTask} className="nexora-card mb-3">
+                  <h6 className="fw-bold mb-3">New Task</h6>
+                  <div className="row g-2">
+                    <div className="col-md-4">
+                      <input required className="form-control" placeholder="Task name"
+                        value={newTask.name} onChange={e => setNewTask({...newTask, name:e.target.value})} />
+                    </div>
+                    <div className="col-md-4">
+                      <select required className="form-select"
+                        value={newTask.assignedTo} onChange={e => setNewTask({...newTask, assignedTo:e.target.value})}>
+                        <option value="">Assign to...</option>
+                        {groupInfo.members.map(m => (
+                          <option key={m.name} value={m.name}>{m.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="col-md-4">
+                      <input required type="date" className="form-control"
+                        value={newTask.deadline} onChange={e => setNewTask({...newTask, deadline:e.target.value})} />
+                    </div>
+                  </div>
+                  <div className="d-flex gap-2 mt-3">
+                    <button type="submit" className="btn-primary-custom" style={{padding:"7px 18px",fontSize:"0.88rem"}}>Add</button>
+                    <button type="button" className="btn-outline-custom" style={{padding:"7px 18px",fontSize:"0.88rem"}} onClick={() => setShowAddTask(false)}>Cancel</button>
+                  </div>
+                </form>
+              )}
+
+              {tasks.map(task => (
+                <div key={task.id} className="task-item">
+                  <div>
+                    <div className="task-name">{task.name}</div>
+                    <div style={{fontSize:"0.82rem",color:"var(--text-muted)",marginTop:"2px"}}>
+                      Assigned to: <strong>{task.assignedTo}</strong>
+                    </div>
+                    {task.file && (
+                      <div style={{fontSize:"0.78rem",marginTop:"3px",color:"#4a6fa5"}}>
+                        📎 {task.file}
+                      </div>
+                    )}
+                  </div>
+                  <div className="d-flex flex-column align-items-end gap-2">
+                    <span className="deadline-badge">⏰ {task.deadline}</span>
+                    {task.done ? (
+                      <span className="task-status-done">✔ Submitted</span>
+                    ) : (
+                      <div className="d-flex gap-2 align-items-center flex-wrap">
+                        <span className="task-status-pending">⏳ Pending</span>
+                        <button
+                          className="btn-primary-custom"
+                          style={{padding:"3px 12px",fontSize:"0.78rem"}}
+                          onClick={() => markDone(task.id)}
+                        >
+                          Mark Done
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* MEMBERS TAB */}
+          {activeTab === "members" && (
+            <div className="nexora-card">
+              <h6 className="fw-bold mb-3">Members ({groupInfo.members.length})</h6>
+              {groupInfo.members.map((m, i) => (
+                <div key={i} className="member-row">
+                  <div className="member-avatar-sm">{initials(m.name)}</div>
+                  <div style={{flex:1}}>
+                    <div style={{fontWeight:500,fontSize:"0.95rem"}}>
+                      {m.name}
+                      {m.status === "Leader" && (
+                        <span style={{
+                          fontSize:"0.72rem",background:"#fff8e1",color:"#f57f17",
+                          border:"1px solid #ffe082",borderRadius:"10px",
+                          padding:"1px 8px",marginLeft:"8px"
+                        }}>
+                          👑 Leader
+                        </span>
+                      )}
+                    </div>
+                    <div style={{fontSize:"0.8rem",color:"var(--text-muted)"}}>
+                      {m.roll} &nbsp;·&nbsp; {m.task}
+                    </div>
+                  </div>
+                  <div>
+                    {m.submitted ? (
+                      <span className="task-status-done">✔ Submitted</span>
+                    ) : (
+                      <span className="task-status-pending">⏳ Pending</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              <div
+                style={{
+                  background:"#f0f4ff",border:"1px solid #c5d5f5",borderRadius:"8px",
+                  padding:"10px 14px",fontSize:"0.85rem",color:"#4a6fa5",marginTop:"16px"
+                }}
+              >
+                💡 Reminder: Deadline is <strong>{groupInfo.deadline}</strong>. Please submit your parts before then!
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<GroupDetailPage />);
+  </script>
+
+</body>
+</html>
