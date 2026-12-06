@@ -1,285 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexora – Login / Register</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
 </head>
 <body>
+<div class="d-flex justify-content-center align-items-center">
 
-  <div id="root"></div>
-
-  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script type="text/babel">
-    const { useState } = React;
-
-    function LoginPage() {
-      const [mode, setMode] = useState("login"); // "login" or "register"
-      const [step, setStep] = useState(1);       // for register multi-step
-      const [formData, setFormData] = useState({
-        name: "", email: "", password: "", branch: "",
-        year: "", rollNo: "", phone: ""
-      });
-      const [errors, setErrors] = useState({});
-
-      function handleChange(e) {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-        setErrors({ ...errors, [e.target.name]: "" });
-      }
-
-      function validateEmail(email) {
-        // simple college email check — ends with .edu or .ac.in
-        return email.endsWith(".edu") || email.endsWith(".ac.in") || email.includes("@college");
-      }
-
-      function handleLogin(e) {
-        e.preventDefault();
-        let errs = {};
-        if (!formData.email) errs.email = "Email is required";
-        else if (!validateEmail(formData.email)) errs.email = "Please use your college email (e.g. name@college.ac.in)";
-        if (!formData.password) errs.password = "Password is required";
-        setErrors(errs);
-        if (Object.keys(errs).length === 0) {
-          window.location.href = "profile.html";
-        }
-      }
-
-      function handleRegisterStep1(e) {
-        e.preventDefault();
-        let errs = {};
-        if (!formData.name.trim()) errs.name = "Name is required";
-        if (!formData.email) errs.email = "Email is required";
-        else if (!validateEmail(formData.email)) errs.email = "Please use your college email (e.g. name@college.ac.in)";
-        if (!formData.password || formData.password.length < 6) errs.password = "Password must be at least 6 characters";
-        setErrors(errs);
-        if (Object.keys(errs).length === 0) setStep(2);
-      }
-
-      function handleRegisterStep2(e) {
-        e.preventDefault();
-        let errs = {};
-        if (!formData.branch) errs.branch = "Branch is required";
-        if (!formData.year) errs.year = "Year is required";
-        if (!formData.rollNo.trim()) errs.rollNo = "Roll number is required";
-        setErrors(errs);
-        if (Object.keys(errs).length === 0) {
-          window.location.href = "profile.html";
-        }
-      }
-
-      return (
-        <div className="login-wrapper">
-          <div className="login-card">
-            <h2>Nexora</h2>
-            <p className="subtitle">Your College Collaboration Platform</p>
-
-            {/* Tabs */}
-            <div className="d-flex mb-4" style={{borderBottom:"2px solid #dee2e6"}}>
-              <button
-                className="btn flex-fill py-2"
-                style={{
-                  borderRadius:0,
-                  borderBottom: mode === "login" ? "2px solid #4a6fa5" : "2px solid transparent",
-                  color: mode === "login" ? "#4a6fa5" : "#6c757d",
-                  fontWeight: mode === "login" ? 600 : 400,
-                  background:"transparent",
-                  marginBottom:"-2px"
-                }}
-                onClick={() => { setMode("login"); setStep(1); setErrors({}); }}
-              >
-                Login
-              </button>
-              <button
-                className="btn flex-fill py-2"
-                style={{
-                  borderRadius:0,
-                  borderBottom: mode === "register" ? "2px solid #4a6fa5" : "2px solid transparent",
-                  color: mode === "register" ? "#4a6fa5" : "#6c757d",
-                  fontWeight: mode === "register" ? 600 : 400,
-                  background:"transparent",
-                  marginBottom:"-2px"
-                }}
-                onClick={() => { setMode("register"); setStep(1); setErrors({}); }}
-              >
-                Register
-              </button>
+<form>
+    <img class="mb-4" src="./nexora-wordmark.svg" alt="Bootstrap" width="720" height="57">
+    <h1 class="h3 mb-3 fw-normal ms-10 col-4">Please sign in</h1>
+    <div class="form-floating col-6 ms-10">
+        <label for="floatingInput">Email address</label>
+        <input type="email" class="form-control " id="floatingInput" placeholder="name@example.com" ></div>
+        <div class="form-floating col-6 ms-10">
+            <label for="floatingPassword">Password</label>
+            <input type="password" class="form-control mt-5" id="floatingPassword" placeholder="Password"></div>
+            <div class="form-field text-start my-3 col-6 ms-10">
+                <input type="checkbox" value="remember-me" id="checkDefault" class="check">
+                <label for="checkDefault">Remember me</label>
             </div>
+            <button class="btn-solid theme-primary  py-2 ms-10 col-6 hover-lift" type="submit">Sign in</button>
+        </form>
 
-            {/* LOGIN FORM */}
-            {mode === "login" && (
-              <form onSubmit={handleLogin} noValidate>
-                <div className="mb-3">
-                  <label className="form-label">College Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    className={"form-control " + (errors.email ? "is-invalid" : "")}
-                    placeholder="yourname@college.ac.in"
-                    value={formData.email}
-                    onChange={handleChange}
-                  />
-                  {errors.email && <div className="invalid-feedback">{errors.email}</div>}
-                </div>
-                <div className="mb-4">
-                  <label className="form-label">Password</label>
-                  <input
-                    type="password"
-                    name="password"
-                    className={"form-control " + (errors.password ? "is-invalid" : "")}
-                    placeholder="Enter your password"
-                    value={formData.password}
-                    onChange={handleChange}
-                  />
-                  {errors.password && <div className="invalid-feedback">{errors.password}</div>}
-                </div>
-                <button type="submit" className="btn-primary-custom w-100 text-center" style={{display:"block",padding:"10px"}}>
-                  Login
-                </button>
-                <p className="text-center mt-3" style={{fontSize:"0.85rem",color:"#6c757d"}}>
-                  <a href="#" style={{color:"#4a6fa5",textDecoration:"none"}}>Forgot password?</a>
-                </p>
-              </form>
-            )}
-
-            {/* REGISTER FORM - STEP 1 */}
-            {mode === "register" && step === 1 && (
-              <form onSubmit={handleRegisterStep1} noValidate>
-                <div style={{fontSize:"0.82rem",color:"#4a6fa5",marginBottom:"12px",fontWeight:500}}>
-                  Step 1 of 2 — Basic Info
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Full Name</label>
-                  <input
-                    type="text"
-                    name="name"
-                    className={"form-control " + (errors.name ? "is-invalid" : "")}
-                    placeholder="Your full name"
-                    value={formData.name}
-                    onChange={handleChange}
-                  />
-                  {errors.name && <div className="invalid-feedback">{errors.name}</div>}
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">College Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    className={"form-control " + (errors.email ? "is-invalid" : "")}
-                    placeholder="name@college.ac.in"
-                    value={formData.email}
-                    onChange={handleChange}
-                  />
-                  {errors.email && <div className="invalid-feedback">{errors.email}</div>}
-                  <div className="form-text">Only college email IDs are accepted.</div>
-                </div>
-                <div className="mb-4">
-                  <label className="form-label">Password</label>
-                  <input
-                    type="password"
-                    name="password"
-                    className={"form-control " + (errors.password ? "is-invalid" : "")}
-                    placeholder="At least 6 characters"
-                    value={formData.password}
-                    onChange={handleChange}
-                  />
-                  {errors.password && <div className="invalid-feedback">{errors.password}</div>}
-                </div>
-                <button type="submit" className="btn-primary-custom w-100 text-center" style={{display:"block",padding:"10px"}}>
-                  Next →
-                </button>
-              </form>
-            )}
-
-            {/* REGISTER FORM - STEP 2 */}
-            {mode === "register" && step === 2 && (
-              <form onSubmit={handleRegisterStep2} noValidate>
-                <div style={{fontSize:"0.82rem",color:"#4a6fa5",marginBottom:"12px",fontWeight:500}}>
-                  Step 2 of 2 — Academic Details
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Branch / Department</label>
-                  <select
-                    name="branch"
-                    className={"form-select " + (errors.branch ? "is-invalid" : "")}
-                    value={formData.branch}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select your branch</option>
-                    <option>Computer Science Engineering</option>
-                    <option>Electronics & Communication</option>
-                    <option>Mechanical Engineering</option>
-                    <option>Civil Engineering</option>
-                    <option>Electrical Engineering</option>
-                    <option>Information Technology</option>
-                    <option>Other</option>
-                  </select>
-                  {errors.branch && <div className="invalid-feedback">{errors.branch}</div>}
-                </div>
-                <div className="mb-3">
-                  <label className="form-label">Year of Study</label>
-                  <select
-                    name="year"
-                    className={"form-select " + (errors.year ? "is-invalid" : "")}
-                    value={formData.year}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select year</option>
-                    <option>1st Year</option>
-                    <option>2nd Year</option>
-                    <option>3rd Year</option>
-                    <option>4th Year</option>
-                  </select>
-                  {errors.year && <div className="invalid-feedback">{errors.year}</div>}
-                </div>
-                <div className="mb-4">
-                  <label className="form-label">Roll Number</label>
-                  <input
-                    type="text"
-                    name="rollNo"
-                    className={"form-control " + (errors.rollNo ? "is-invalid" : "")}
-                    placeholder="e.g. 21CS045"
-                    value={formData.rollNo}
-                    onChange={handleChange}
-                  />
-                  {errors.rollNo && <div className="invalid-feedback">{errors.rollNo}</div>}
-                </div>
-                <div className="d-flex gap-2">
-                  <button
-                    type="button"
-                    className="btn-outline-custom flex-fill text-center"
-                    style={{padding:"10px"}}
-                    onClick={() => setStep(1)}
-                  >
-                    ← Back
-                  </button>
-                  <button
-                    type="submit"
-                    className="btn-primary-custom flex-fill text-center"
-                    style={{padding:"10px"}}
-                  >
-                    Create Account
-                  </button>
-                </div>
-              </form>
-            )}
-
-            <p className="text-center mt-4" style={{fontSize:"0.82rem",color:"#6c757d"}}>
-              <a href="index.html" style={{color:"#4a6fa5",textDecoration:"none"}}>← Back to Home</a>
-            </p>
-          </div>
-        </div>
-      );
-    }
-
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<LoginPage />);
-  </script>
-
+</div>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </body>
 </html>
