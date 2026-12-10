@@ -9,244 +9,272 @@
 </head>
 <body>
 
-  <main class="login-wrapper min-vh-100 d-flex align-items-center justify-content-center p-3">
-    <div class="login-card w-100">
-      <h2 class="text-center mb-1">Nexora</h2>
-      <p class="subtitle text-center text-body-secondary mb-4">Your College Collaboration Platform</p>
+  <div id="root"></div>
 
-      <!-- Tabs (handled by Bootstrap JS) -->
-      <ul class="nav nav-tabs nav-fill auth-tabs mb-4" id="authTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button
-            class="nav-link active auth-tab-btn"
-            id="login-tab"
-            data-bs-toggle="tab"
-            data-bs-target="#login-pane"
-            type="button"
-            role="tab"
-            aria-controls="login-pane"
-            aria-selected="true"
-          >
-            Login
-          </button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button
-            class="nav-link auth-tab-btn"
-            id="register-tab"
-            data-bs-toggle="tab"
-            data-bs-target="#register-pane"
-            type="button"
-            role="tab"
-            aria-controls="register-pane"
-            aria-selected="false"
-          >
-            Register
-          </button>
-        </li>
-      </ul>
-
-      <div class="tab-content" id="authTabContent">
-        <!-- LOGIN TAB -->
-        <div class="tab-pane fade show active" id="login-pane" role="tabpanel" aria-labelledby="login-tab">
-          <form id="loginForm" class="needs-validation" action="profile.html" novalidate>
-            <div class="mb-3">
-              <label for="loginEmail" class="form-label">College Email</label>
-              <input
-                type="email"
-                id="loginEmail"
-                name="email"
-                class="form-control"
-                placeholder="yourname@college.ac.in"
-                autocomplete="username"
-                spellcheck="false"
-                enterkeyhint="next"
-                pattern="[^@\s]+@([cC][oO][lL][lL][eE][gG][eE][^@\s]*|[^@\s]+\.([eE][dD][uU]|[aA][cC]\.[iI][nN]))"
-                required
-              />
-              <div class="invalid-feedback">Please use your college email (e.g. name@college.ac.in).</div>
-            </div>
-
-            <div class="mb-4">
-              <label for="loginPassword" class="form-label">Password</label>
-              <input
-                type="password"
-                id="loginPassword"
-                name="password"
-                class="form-control"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                enterkeyhint="done"
-                required
-              />
-              <div class="invalid-feedback">Password is required.</div>
-            </div>
-
-            <button type="submit" class="btn btn-primary-custom w-100 py-2">Login</button>
-
-            <p class="text-center mt-3 mb-0">
-              <a href="#" class="auth-link small text-decoration-none">Forgot password?</a>
-            </p>
-          </form>
-        </div>
-
-        <!-- REGISTER TAB -->
-        <div class="tab-pane fade" id="register-pane" role="tabpanel" aria-labelledby="register-tab">
-          <!-- STEP 1 -->
-          <form id="registerStep1Form" class="needs-validation" novalidate>
-            <p class="step-indicator small fw-medium mb-3">Step 1 of 2 — Basic Info</p>
-
-            <div class="mb-3">
-              <label for="regName" class="form-label">Full Name</label>
-              <input
-                type="text"
-                id="regName"
-                name="name"
-                class="form-control"
-                placeholder="Your full name"
-                autocomplete="name"
-                enterkeyhint="next"
-                required
-              />
-              <div class="invalid-feedback">Name is required.</div>
-            </div>
-
-            <div class="mb-3">
-              <label for="regEmail" class="form-label">College Email</label>
-              <input
-                type="email"
-                id="regEmail"
-                name="email"
-                class="form-control"
-                placeholder="name@college.ac.in"
-                autocomplete="username"
-                spellcheck="false"
-                enterkeyhint="next"
-                aria-describedby="regEmailHelp"
-                pattern="[^@\s]+@([cC][oO][lL][lL][eE][gG][eE][^@\s]*|[^@\s]+\.([eE][dD][uU]|[aA][cC]\.[iI][nN]))"
-                required
-              />
-              <div id="regEmailHelp" class="form-text">Only college email IDs are accepted.</div>
-              <div class="invalid-feedback">Please use your college email (e.g. name@college.ac.in).</div>
-            </div>
-
-            <div class="mb-4">
-              <label for="regPassword" class="form-label">Password</label>
-              <input
-                type="password"
-                id="regPassword"
-                name="password"
-                class="form-control"
-                placeholder="At least 6 characters"
-                autocomplete="new-password"
-                minlength="6"
-                enterkeyhint="next"
-                aria-describedby="regPasswordHelp"
-                required
-              />
-              <div id="regPasswordHelp" class="form-text">Must be at least 6 characters.</div>
-              <div class="invalid-feedback">Password must be at least 6 characters.</div>
-            </div>
-
-            <button type="submit" class="btn btn-primary-custom w-100 py-2">Next →</button>
-          </form>
-
-          <!-- STEP 2 -->
-          <form id="registerStep2Form" class="needs-validation d-none" action="profile.html" novalidate>
-            <p class="step-indicator small fw-medium mb-3">Step 2 of 2 — Academic Details</p>
-
-            <div class="mb-3">
-              <label for="regBranch" class="form-label">Branch / Department</label>
-              <select id="regBranch" name="branch" class="form-select" required>
-                <option value="" selected disabled>Select your branch</option>
-                <option>Computer Science Engineering</option>
-                <option>Electronics &amp; Communication</option>
-                <option>Mechanical Engineering</option>
-                <option>Civil Engineering</option>
-                <option>Electrical Engineering</option>
-                <option>Information Technology</option>
-                <option>Other</option>
-              </select>
-              <div class="invalid-feedback">Branch is required.</div>
-            </div>
-
-            <div class="mb-3">
-              <label for="regYear" class="form-label">Year of Study</label>
-              <select id="regYear" name="year" class="form-select" required>
-                <option value="" selected disabled>Select year</option>
-                <option>1st Year</option>
-                <option>2nd Year</option>
-                <option>3rd Year</option>
-                <option>4th Year</option>
-              </select>
-              <div class="invalid-feedback">Year is required.</div>
-            </div>
-
-            <div class="mb-4">
-              <label for="regRollNo" class="form-label">Roll Number</label>
-              <input
-                type="text"
-                id="regRollNo"
-                name="rollNo"
-                class="form-control"
-                placeholder="e.g. 21CS045"
-                autocorrect="off"
-                autocapitalize="characters"
-                spellcheck="false"
-                enterkeyhint="done"
-                required
-              />
-              <div class="invalid-feedback">Roll number is required.</div>
-            </div>
-
-            <div class="d-flex gap-2">
-              <button type="button" id="backToStep1Btn" class="btn btn-outline-custom flex-fill py-2">
-                ← Back
-              </button>
-              <button type="submit" class="btn btn-primary-custom flex-fill py-2">
-                Create Account
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <p class="text-center mt-4 mb-0">
-        <a href="index.html" class="auth-link small text-decoration-none">← Back to Home</a>
-      </p>
-    </div>
-  </main>
-
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const step1 = document.getElementById("registerStep1Form");
-    const step2 = document.getElementById("registerStep2Form");
 
-    document.querySelectorAll(".needs-validation").forEach((form) => {
-      form.addEventListener("submit", (e) => {
+  <script type="text/babel">
+    const { useState } = React;
+
+    function LoginPage() {
+      const [mode, setMode] = useState("login");
+      const [step, setStep] = useState(1);
+      const [formData, setFormData] = useState({
+        name: "", email: "", password: "", branch: "",
+        year: "", rollNo: "", phone: ""
+      });
+      const [errors, setErrors] = useState({});
+
+      function handleChange(e) {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        setErrors({ ...errors, [e.target.name]: "" });
+      }
+
+      function validateEmail(email) {
+
+        return email.endsWith(".edu") || email.endsWith(".ac.in") || email.includes("@college");
+      }
+
+      function handleLogin(e) {
         e.preventDefault();
-        form.classList.add("was-validated");
-
-        if (!form.checkValidity()) {
-          form.querySelector(":invalid")?.focus();
-          return;
-        }
-
-        if (form === step1) {
-          step1.classList.add("d-none");
-          step2.classList.remove("d-none");
-          document.getElementById("regBranch").focus();
-        } else {
+        let errs = {};
+        if (!formData.email) errs.email = "Email is required";
+        else if (!validateEmail(formData.email)) errs.email = "Please use your college email (e.g. name@college.ac.in)";
+        if (!formData.password) errs.password = "Password is required";
+        setErrors(errs);
+        if (Object.keys(errs).length === 0) {
           window.location.href = "profile.html";
         }
-      });
-    });
+      }
 
-    document.getElementById("backToStep1Btn").addEventListener("click", () => {
-      step2.classList.add("d-none");
-      step1.classList.remove("d-none");
-      document.getElementById("regName").focus();
-    });
+      function handleRegisterStep1(e) {
+        e.preventDefault();
+        let errs = {};
+        if (!formData.name.trim()) errs.name = "Name is required";
+        if (!formData.email) errs.email = "Email is required";
+        else if (!validateEmail(formData.email)) errs.email = "Please use your college email (e.g. name@college.ac.in)";
+        if (!formData.password || formData.password.length < 6) errs.password = "Password must be at least 6 characters";
+        setErrors(errs);
+        if (Object.keys(errs).length === 0) setStep(2);
+      }
+
+      function handleRegisterStep2(e) {
+        e.preventDefault();
+        let errs = {};
+        if (!formData.branch) errs.branch = "Branch is required";
+        if (!formData.year) errs.year = "Year is required";
+        if (!formData.rollNo.trim()) errs.rollNo = "Roll number is required";
+        setErrors(errs);
+        if (Object.keys(errs).length === 0) {
+          window.location.href = "profile.html";
+        }
+      }
+
+      return (
+        <div className="login-wrapper">
+          <div className="login-card">
+            <h2>Nexora</h2>
+            <p className="subtitle">Your College Collaboration Platform</p>
+
+            <div className="d-flex mb-4" style={{borderBottom:"2px solid #dee2e6"}}>
+              <button
+                className="btn flex-fill py-2"
+                style={{
+                  borderRadius:0,
+                  borderBottom: mode === "login" ? "2px solid #4a6fa5" : "2px solid transparent",
+                  color: mode === "login" ? "#4a6fa5" : "#6c757d",
+                  fontWeight: mode === "login" ? 600 : 400,
+                  background:"transparent",
+                  marginBottom:"-2px"
+                }}
+                onClick={() => { setMode("login"); setStep(1); setErrors({}); }}
+              >
+                Login
+              </button>
+              <button
+                className="btn flex-fill py-2"
+                style={{
+                  borderRadius:0,
+                  borderBottom: mode === "register" ? "2px solid #4a6fa5" : "2px solid transparent",
+                  color: mode === "register" ? "#4a6fa5" : "#6c757d",
+                  fontWeight: mode === "register" ? 600 : 400,
+                  background:"transparent",
+                  marginBottom:"-2px"
+                }}
+                onClick={() => { setMode("register"); setStep(1); setErrors({}); }}
+              >
+                Register
+              </button>
+            </div>
+
+            {mode === "login" && (
+              <form onSubmit={handleLogin} noValidate>
+                <div className="mb-3">
+                  <label className="form-label">College Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    className={"form-control " + (errors.email ? "is-invalid" : "")}
+                    placeholder="yourname@college.ac.in"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                  {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+                </div>
+                <div className="mb-4">
+                  <label className="form-label">Password</label>
+                  <input
+                    type="password"
+                    name="password"
+                    className={"form-control " + (errors.password ? "is-invalid" : "")}
+                    placeholder="Enter your password"
+                    value={formData.password}
+                    onChange={handleChange}
+                  />
+                  {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+                </div>
+                <button type="submit" className="btn-primary-custom w-100 text-center" style={{display:"block",padding:"10px"}}>
+                  Login
+                </button>
+                <p className="text-center mt-3" style={{fontSize:"0.85rem",color:"#6c757d"}}>
+                  <a href="#" style={{color:"#4a6fa5",textDecoration:"none"}}>Forgot password?</a>
+                </p>
+              </form>
+            )}
+
+            {mode === "register" && step === 1 && (
+              <form onSubmit={handleRegisterStep1} noValidate>
+                <div style={{fontSize:"0.82rem",color:"#4a6fa5",marginBottom:"12px",fontWeight:500}}>
+                  Step 1 of 2 — Basic Info
+                </div>
+                <div className="mb-3">
+                  <label className="form-label">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    className={"form-control " + (errors.name ? "is-invalid" : "")}
+                    placeholder="Your full name"
+                    value={formData.name}
+                    onChange={handleChange}
+                  />
+                  {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+                </div>
+                <div className="mb-3">
+                  <label className="form-label">College Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    className={"form-control " + (errors.email ? "is-invalid" : "")}
+                    placeholder="yourname@college.ac.in"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                  {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+                  <div className="form-text">Only college email IDs are accepted.</div>
+                </div>
+                <div className="mb-4">
+                  <label className="form-label">Password</label>
+                  <input
+                    type="password"
+                    name="password"
+                    className={"form-control " + (errors.password ? "is-invalid" : "")}
+                    placeholder="At least 6 characters"
+                    value={formData.password}
+                    onChange={handleChange}
+                  />
+                  {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+                </div>
+                <button type="submit" className="btn-primary-custom w-100 text-center" style={{display:"block",padding:"10px"}}>
+                  Next →
+                </button>
+              </form>
+            )}
+
+            {mode === "register" && step === 2 && (
+              <form onSubmit={handleRegisterStep2} noValidate>
+                <div style={{fontSize:"0.82rem",color:"#4a6fa5",marginBottom:"12px",fontWeight:500}}>
+                  Step 2 of 2 — Academic Details
+                </div>
+                <div className="mb-3">
+                  <label className="form-label">Branch / Department</label>
+                  <select
+                    name="branch"
+                    className={"form-select " + (errors.branch ? "is-invalid" : "")}
+                    value={formData.branch}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select your branch</option>
+                    <option>Computer Science Engineering</option>
+                    <option>Electronics & Communication</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Electrical Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Other</option>
+                  </select>
+                  {errors.branch && <div className="invalid-feedback">{errors.branch}</div>}
+                </div>
+                <div className="mb-3">
+                  <label className="form-label">Year of Study</label>
+                  <select
+                    name="year"
+                    className={"form-select " + (errors.year ? "is-invalid" : "")}
+                    value={formData.year}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select year</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                  </select>
+                  {errors.year && <div className="invalid-feedback">{errors.year}</div>}
+                </div>
+                <div className="mb-4">
+                  <label className="form-label">Roll Number</label>
+                  <input
+                    type="text"
+                    name="rollNo"
+                    className={"form-control " + (errors.rollNo ? "is-invalid" : "")}
+                    placeholder="e.g. 21CS045"
+                    value={formData.rollNo}
+                    onChange={handleChange}
+                  />
+                  {errors.rollNo && <div className="invalid-feedback">{errors.rollNo}</div>}
+                </div>
+                <div className="d-flex gap-2">
+                  <button
+                    type="button"
+                    className="btn-outline-custom flex-fill text-center"
+                    style={{padding:"10px"}}
+                    onClick={() => setStep(1)}
+                  >
+                    ← Back
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn-primary-custom flex-fill text-center"
+                    style={{padding:"10px"}}
+                  >
+                    Create Account
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <p className="text-center mt-4" style={{fontSize:"0.82rem",color:"#6c757d"}}>
+              <a href="index.html" style={{color:"#4a6fa5",textDecoration:"none"}}>← Back to Home</a>
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<LoginPage />);
   </script>
 
 </body>

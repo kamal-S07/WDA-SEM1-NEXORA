@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora – My Profile</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  
   <nav class="nexora-navbar">
     <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
       <a href="index.html" class="brand-name">Nexora</a>
@@ -38,7 +37,6 @@
   <script type="text/babel">
     const { useState } = React;
 
-    
     const initialProfile = {
       name: "Riya Sharma",
       email: "riya.sharma@college.ac.in",
@@ -116,7 +114,6 @@
         <div className="container py-4">
           <div className="row g-4">
 
-            
             <div className="col-md-4 col-lg-3">
               <div className="profile-header-card">
                 <div className="profile-avatar">{initials}</div>
@@ -135,7 +132,6 @@
                 )}
               </div>
 
-              
               <div className="nexora-card mt-3">
                 <div className="d-flex justify-content-between mb-2">
                   <span style={{fontSize:"0.88rem",color:"var(--text-muted)"}}>CGPA</span>
@@ -155,7 +151,6 @@
                 </div>
               </div>
 
-              
               <div className="nexora-card">
                 <div style={{fontWeight:600,marginBottom:"10px"}}>My Groups</div>
                 {profile.groups.map((g, i) => (
@@ -169,12 +164,11 @@
               </div>
             </div>
 
-            
             <div className="col-md-8 col-lg-9">
 
               {!editing ? (
                 <>
-                  
+
                   <ul className="nav nexora-tabs mb-3">
                     {["overview","skills","achievements"].map(tab => (
                       <li className="nav-item" key={tab}>
@@ -263,7 +257,7 @@
                   )}
                 </>
               ) : (
-               
+
                 <div className="nexora-card">
                   <h5 className="fw-bold mb-3">Edit Profile</h5>
 
@@ -307,7 +301,6 @@
                     </div>
                   </div>
 
-                  
                   <div className="mb-3">
                     <label className="form-label fw-bold">Skills</label>
                     <div className="mb-2">
@@ -326,7 +319,6 @@
                     <div className="form-text">Click on a skill to remove it.</div>
                   </div>
 
-                  
                   <div className="mb-3">
                     <label className="form-label fw-bold">Hobbies</label>
                     <div className="mb-2">
@@ -344,7 +336,6 @@
                     </div>
                   </div>
 
-                  
                   <div className="mb-4">
                     <label className="form-label fw-bold">Achievements</label>
                     <div className="mb-2">
