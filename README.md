@@ -1,5 +1,7 @@
 # Nexora – College Collaboration Platform
+
 Nexora is a web-based collaboration platform designed for college students to connect, form groups for courses, projects, and hackathons, and manage team work in one place.
+
 ## Features
 - **Landing Page (`index.html`)**: Overview of the platform, key features, and a step-by-step workflow.
 - **Login Page (`login.html`)**: Student sign-in page with email, password, and remember-me option.
@@ -12,3 +14,6 @@ Nexora is a web-based collaboration platform designed for college students to co
   - Real-time style group **Chat**.
   - **Task Distribution** with assignees, deadlines, progress bar, and submission status.
   - **Members** list showing roles and submission progress.
+
+## Contributors
+- **AARAV JOSEPH VALLAMKATT** – Landing Page (`index.html`)
