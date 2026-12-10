@@ -8,8 +8,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- Navbar -->
+  
   <nav class="nexora-navbar">
     <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
       <a href="index.html" class="brand-name">Nexora</a>
@@ -38,7 +37,7 @@
   <script type="text/babel">
     const { useState } = React;
 
-    // Sample profile data
+    
     const initialProfile = {
       name: "Riya Sharma",
       email: "riya.sharma@college.ac.in",
@@ -135,7 +134,7 @@
                 )}
               </div>
 
-              {/* Quick stats */}
+              
               <div className="nexora-card mt-3">
                 <div className="d-flex justify-content-between mb-2">
                   <span style={{fontSize:"0.88rem",color:"var(--text-muted)"}}>CGPA</span>
@@ -155,7 +154,7 @@
                 </div>
               </div>
 
-              {/* Groups quick list */}
+              
               <div className="nexora-card">
                 <div style={{fontWeight:600,marginBottom:"10px"}}>My Groups</div>
                 {profile.groups.map((g, i) => (
@@ -169,12 +168,12 @@
               </div>
             </div>
 
-            {/* Main content */}
+            
             <div className="col-md-8 col-lg-9">
 
               {!editing ? (
                 <>
-                  {/* Tabs */}
+                  
                   <ul className="nav nexora-tabs mb-3">
                     {["overview","skills","achievements"].map(tab => (
                       <li className="nav-item" key={tab}>
@@ -263,7 +262,7 @@
                   )}
                 </>
               ) : (
-                /* EDIT FORM */
+                
                 <div className="nexora-card">
                   <h5 className="fw-bold mb-3">Edit Profile</h5>
 
@@ -307,7 +306,7 @@
                     </div>
                   </div>
 
-                  {/* Skills edit */}
+                  
                   <div className="mb-3">
                     <label className="form-label fw-bold">Skills</label>
                     <div className="mb-2">
@@ -326,7 +325,7 @@
                     <div className="form-text">Click on a skill to remove it.</div>
                   </div>
 
-                  {/* Hobbies edit */}
+                  
                   <div className="mb-3">
                     <label className="form-label fw-bold">Hobbies</label>
                     <div className="mb-2">
@@ -344,7 +343,7 @@
                     </div>
                   </div>
 
-                  {/* Achievements edit */}
+                 
                   <div className="mb-4">
                     <label className="form-label fw-bold">Achievements</label>
                     <div className="mb-2">
