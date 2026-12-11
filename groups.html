@@ -4,58 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora – Groups</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    body { line-height: 1.5; }
-    a { text-decoration: none; }
-    p { margin: 0 0 1rem; }
-    h4, h5, h6 { margin: 0 0 .5rem; font-weight: 500; line-height: 1.2; }
-    h4 { font-size: calc(1.275rem + .3vw); }
-    h5 { font-size: 1.25rem; }
-    h6 { font-size: 1rem; }
-    small { font-size: .875em; }
-    ul { margin: 0; padding: 0; list-style: none; }
-    button, input, select, textarea { font: inherit; margin: 0; }
-    button { cursor: pointer; }
-    label { display: inline-block; }
-
-    .container { width: 100%; padding: 0 12px; margin: 0 auto; }
-    .row { --gx: 1.5rem; --gy: 0; display: flex; flex-wrap: wrap; margin: calc(var(--gy) * -1) calc(var(--gx) * -.5) 0; }
-    .row > * { width: 100%; max-width: 100%; flex-shrink: 0; padding: 0 calc(var(--gx) * .5); margin-top: var(--gy); }
-    .g-2 { --gx: .5rem; --gy: .5rem; }
-    .g-3 { --gx: 1rem; --gy: 1rem; }
-    .col-6 { width: 50%; }
-
-    .d-flex { display: flex; }
-    .d-none { display: none !important; }
-    .flex-wrap { flex-wrap: wrap; }
-    .justify-content-between { justify-content: space-between; }
-    .align-items-center { align-items: center; }
-    .gap-2 { gap: .5rem; }
-    .gap-3 { gap: 1rem; }
-    .mb-0 { margin-bottom: 0; }
-    .mb-2 { margin-bottom: .5rem; }
-    .mb-3 { margin-bottom: 1rem; }
-    .mb-4 { margin-bottom: 1.5rem; }
-    .py-4 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-    .ms-2 { margin-left: .5rem; }
-    .fw-bold { font-weight: 700; }
-
-    .nav { display: flex; flex-wrap: wrap; }
-    .nav-link { display: block; transition: color .15s ease-in-out; }
-
-    .form-label { margin-bottom: .5rem; }
-    .form-control, .form-select { display: block; width: 100%; padding: .375rem .75rem; color: #212529; background: #fff; border: 1px solid #dee2e6; border-radius: .375rem; transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out; }
-    .form-select { padding-right: 2.25rem; appearance: none; background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right .75rem center / 16px 12px; }
-    .form-control:focus, .form-select:focus { outline: 0; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(74, 111, 165, .12); }
-    .form-control::placeholder { color: rgba(33, 37, 41, .75); }
-
-    @media (min-width: 576px)  { .container { max-width: 540px; } }
-    @media (min-width: 768px)  { .container { max-width: 720px; } .col-md-6 { width: 50%; } }
-    @media (min-width: 992px)  { .container { max-width: 960px; } }
-    @media (min-width: 1200px) { .container { max-width: 1140px; } h4 { font-size: 1.5rem; } }
-    @media (min-width: 1400px) { .container { max-width: 1320px; } }
-
     .sm { padding: 5px 14px; font-size: 0.85rem; }
     .meta { font-size: 0.78rem; }
     .meta, .desc, .group-card .prof { color: var(--text-muted); }
@@ -86,7 +37,7 @@
 
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
       <h4 class="fw-bold mb-0" style="color:var(--text-dark)">Groups</h4>
-      <button class="btn-primary-custom" style="padding:9px 20px" onclick="modal.classList.add('show')">+ Create New Group</button>
+      <button class="btn-primary-custom" style="padding:9px 20px" onclick="document.getElementById('modal').classList.add('show')">+ Create New Group</button>
     </div>
 
     <div class="nexora-card mb-3" id="invites">
@@ -216,7 +167,7 @@
     <div class="box">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h5 class="fw-bold mb-0">Create New Group</h5>
-        <button onclick="modal.classList.remove('show')" style="background:none;border:none;font-size:1.4rem;color:#6c757d">&times;</button>
+        <button onclick="document.getElementById('modal').classList.remove('show')" style="background:none;border:none;font-size:1.4rem;color:#6c757d">&times;</button>
       </div>
       <form id="form" onsubmit="createGroup(event)">
         <div class="mb-3"><label class="form-label">Group Name *</label>
@@ -240,7 +191,7 @@
         <div class="hint">💡 Nexora will automatically send join requests to students whose branch and year match your requirements.</div>
         <div class="d-flex gap-2">
           <button type="submit" class="btn-primary-custom" style="padding:9px 22px">Create Group</button>
-          <button type="button" class="btn-outline-custom" style="padding:9px 22px" onclick="modal.classList.remove('show')">Cancel</button>
+          <button type="button" class="btn-outline-custom" style="padding:9px 22px" onclick="document.getElementById('modal').classList.remove('show')">Cancel</button>
         </div>
       </form>
     </div>
@@ -250,6 +201,7 @@
     <div class="container"><strong style="color:var(--primary);">Nexora</strong> &nbsp;|&nbsp; College Collaboration Platform</div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     function showTab(name, btn) {
       document.getElementById("mine").classList.toggle("d-none", name !== "mine");
@@ -260,7 +212,7 @@
 
     function removeInvite(btn) {
       btn.closest(".invite-card").remove();
-      if (!document.querySelector(".invite-card")) invites.classList.add("d-none");
+      if (!document.querySelector(".invite-card")) document.getElementById("invites").classList.add("d-none");
     }
 
     function joinGroup(btn) {
@@ -268,22 +220,23 @@
     }
 
     function filterGroups() {
-      const text = search.value.toLowerCase();
+      const text = document.getElementById("search").value.toLowerCase();
+      const selectedType = document.getElementById("type").value;
       let shown = 0;
       document.querySelectorAll(".item").forEach(card => {
         const ok = card.textContent.toLowerCase().includes(text) &&
-                   (type.value === "all" || card.dataset.type === type.value);
+                   (selectedType === "all" || card.dataset.type === selectedType);
         card.classList.toggle("d-none", !ok);
         if (ok) shown++;
       });
-      empty.classList.toggle("d-none", shown > 0);
+      document.getElementById("empty").classList.toggle("d-none", shown > 0);
     }
 
     function createGroup(e) {
       e.preventDefault();
-      modal.classList.remove("show");
-      alert('Group "' + gname.value + '" created! Nexora will send match requests to eligible students.');
-      form.reset();
+      document.getElementById("modal").classList.remove("show");
+      alert('Group "' + document.getElementById("gname").value + '" created! Nexora will send match requests to eligible students.');
+      document.getElementById("form").reset();
     }
   </script>
 </body>
