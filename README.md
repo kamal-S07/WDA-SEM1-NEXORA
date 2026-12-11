@@ -14,7 +14,3 @@ Nexora is a web-based collaboration platform designed for college students to co
   - Real-time style group **Chat**.
   - **Task Distribution** with assignees, deadlines, progress bar, and submission status.
   - **Members** list showing roles and submission progress.
-
-## Contributors
-- **AARAV JOSEPH VALLAMKATT** – Landing Page (`index.html`)
-- **JAYAVARDHAN-REDDY-BELUGUPPA** - profile page(`profile.html`) groups page (`groups.html`)
