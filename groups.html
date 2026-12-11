@@ -4,8 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora – Groups</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { line-height: 1.5; }
+    a { text-decoration: none; }
+    p { margin: 0 0 1rem; }
+    h4, h5, h6 { margin: 0 0 .5rem; font-weight: 500; line-height: 1.2; }
+    h4 { font-size: calc(1.275rem + .3vw); }
+    h5 { font-size: 1.25rem; }
+    h6 { font-size: 1rem; }
+    small { font-size: .875em; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button, input, select, textarea { font: inherit; margin: 0; }
+    button { cursor: pointer; }
+    label { display: inline-block; }
+
+    .container { width: 100%; padding: 0 12px; margin: 0 auto; }
+    .row { --gx: 1.5rem; --gy: 0; display: flex; flex-wrap: wrap; margin: calc(var(--gy) * -1) calc(var(--gx) * -.5) 0; }
+    .row > * { width: 100%; max-width: 100%; flex-shrink: 0; padding: 0 calc(var(--gx) * .5); margin-top: var(--gy); }
+    .g-2 { --gx: .5rem; --gy: .5rem; }
+    .g-3 { --gx: 1rem; --gy: 1rem; }
+    .col-6 { width: 50%; }
+
+    .d-flex { display: flex; }
+    .d-none { display: none !important; }
+    .flex-wrap { flex-wrap: wrap; }
+    .justify-content-between { justify-content: space-between; }
+    .align-items-center { align-items: center; }
+    .gap-2 { gap: .5rem; }
+    .gap-3 { gap: 1rem; }
+    .mb-0 { margin-bottom: 0; }
+    .mb-2 { margin-bottom: .5rem; }
+    .mb-3 { margin-bottom: 1rem; }
+    .mb-4 { margin-bottom: 1.5rem; }
+    .py-4 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .ms-2 { margin-left: .5rem; }
+    .fw-bold { font-weight: 700; }
+
+    .nav { display: flex; flex-wrap: wrap; }
+    .nav-link { display: block; transition: color .15s ease-in-out; }
+
+    .form-label { margin-bottom: .5rem; }
+    .form-control, .form-select { display: block; width: 100%; padding: .375rem .75rem; color: #212529; background: #fff; border: 1px solid #dee2e6; border-radius: .375rem; transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out; }
+    .form-select { padding-right: 2.25rem; appearance: none; background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right .75rem center / 16px 12px; }
+    .form-control:focus, .form-select:focus { outline: 0; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(74, 111, 165, .12); }
+    .form-control::placeholder { color: rgba(33, 37, 41, .75); }
+
+    @media (min-width: 576px)  { .container { max-width: 540px; } }
+    @media (min-width: 768px)  { .container { max-width: 720px; } .col-md-6 { width: 50%; } }
+    @media (min-width: 992px)  { .container { max-width: 960px; } }
+    @media (min-width: 1200px) { .container { max-width: 1140px; } h4 { font-size: 1.5rem; } }
+    @media (min-width: 1400px) { .container { max-width: 1320px; } }
+
+    .sm { padding: 5px 14px; font-size: 0.85rem; }
+    .meta { font-size: 0.78rem; }
+    .meta, .desc, .group-card .prof { color: var(--text-muted); }
+    .desc { font-size: 0.88rem; margin: 8px 0; }
+    .invite-card .invite-info p.desc { margin: 4px 0 0; font-size: 0.85rem; }
+    .nexora-tabs .tab-btn, .nexora-tabs .tab-btn:hover { background: none; border: none; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); align-items: center; justify-content: center; z-index: 1050; padding: 16px; }
+    .overlay.show { display: flex; }
+    .box { background: white; border-radius: 12px; padding: 28px 24px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
+    .hint { background: #f0f4ff; border: 1px solid #c5d5f5; border-radius: 8px; padding: 10px 14px; font-size: .85rem; color: #4a6fa5; margin-bottom: 16px; }
+  </style>
 </head>
 <body>
 
@@ -21,398 +82,209 @@
     </div>
   </nav>
 
-  <div id="root"></div>
+  <div class="container py-4">
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+      <h4 class="fw-bold mb-0" style="color:var(--text-dark)">Groups</h4>
+      <button class="btn-primary-custom" style="padding:9px 20px" onclick="modal.classList.add('show')">+ Create New Group</button>
+    </div>
+
+    <div class="nexora-card mb-3" id="invites">
+      <h6 class="fw-bold mb-3">📬 Group Invites <span class="notif-dot"></span></h6>
+
+      <div class="invite-card">
+        <div class="invite-info">
+          <h6>DSA Study Circle</h6>
+          <p>From: Rohan Gupta &nbsp;·&nbsp; <span class="badge-skill">Branch &amp; Year Match</span></p>
+          <p class="desc">DSA revision group for placement prep. 3rd year CSE.</p>
+        </div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <button class="btn-primary-custom sm" onclick="removeInvite(this)">Accept</button>
+          <button class="btn-outline-custom sm" onclick="removeInvite(this)">Decline</button>
+        </div>
+      </div>
+
+      <div class="invite-card">
+        <div class="invite-info">
+          <h6>Mini Project – MN301</h6>
+          <p>From: Sneha Jain &nbsp;·&nbsp; <span class="badge-skill">Branch Match</span></p>
+          <p class="desc">MN301 course mini project group. Need one more member.</p>
+        </div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <button class="btn-primary-custom sm" onclick="removeInvite(this)">Accept</button>
+          <button class="btn-outline-custom sm" onclick="removeInvite(this)">Decline</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav nexora-tabs mb-4">
+      <li class="nav-item"><button class="nav-link tab-btn active" onclick="showTab('mine', this)">My Groups (4)</button></li>
+      <li class="nav-item"><button class="nav-link tab-btn" onclick="showTab('discover', this)">Discover Groups</button></li>
+    </ul>
+
+    <div id="mine" class="row g-3">
+      <div class="col-md-6"><div class="group-card">
+        <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-project">Project</span><span class="meta">👥 4/5</span></div>
+        <h6>DBMS Project Group</h6>
+        <small>Database Management Systems</small><br /><small class="prof">Prof. Meena Sharma</small>
+        <p class="desc">Working on a mini ERP system for the DBMS course project.</p>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <span class="deadline-badge">⏰ Dec 10, 2024</span><a href="group-detail.html" class="btn-primary-custom sm">Open Group →</a>
+        </div>
+      </div></div>
+
+      <div class="col-md-6"><div class="group-card">
+        <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-other">Other</span><span class="meta">👥 12/20</span></div>
+        <h6>AI Club Members</h6>
+        <small>Artificial Intelligence Club</small><br /><small class="prof">Student Club</small>
+        <p class="desc">Weekly meetings to explore AI/ML topics and projects.</p>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <span class="deadline-badge">⏰ Ongoing</span><a href="group-detail.html" class="btn-primary-custom sm">Open Group →</a>
+        </div>
+      </div></div>
+
+      <div class="col-md-6"><div class="group-card">
+        <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-hackathon">Hackathon</span><span class="meta">👥 6/6</span></div>
+        <h6>Smart India Hackathon Team</h6>
+        <small>SIH 2024</small><br /><small class="prof">Mentor: Prof. Rajan</small>
+        <p class="desc">Team for Smart India Hackathon 2024 — Healthcare domain.</p>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <span class="deadline-badge">⏰ Dec 20, 2024</span><a href="group-detail.html" class="btn-primary-custom sm">Open Group →</a>
+        </div>
+      </div></div>
+
+      <div class="col-md-6"><div class="group-card">
+        <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-subject">Subject</span><span class="meta">👥 3/4</span></div>
+        <h6>OS Assignment Group</h6>
+        <small>Operating Systems</small><br /><small class="prof">Prof. Kumar Verma</small>
+        <p class="desc">Group for OS mini project on process scheduling simulation.</p>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <span class="deadline-badge">⏰ Nov 30, 2024</span><a href="group-detail.html" class="btn-primary-custom sm">Open Group →</a>
+        </div>
+      </div></div>
+    </div>
+
+    <div id="discover" class="d-none">
+      <div class="d-flex gap-2 mb-4 flex-wrap">
+        <input type="text" id="search" class="form-control" style="max-width:300px" placeholder="Search groups..." oninput="filterGroups()" />
+        <select id="type" class="form-select" style="max-width:160px" onchange="filterGroups()">
+          <option value="all">All Types</option>
+          <option value="project">Project</option>
+          <option value="subject">Subject</option>
+          <option value="hackathon">Hackathon</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div id="empty" class="meta d-none" style="text-align:center;padding:40px 0;font-size:1rem">No groups found matching your search.</div>
+
+      <div class="row g-3">
+        <div class="col-md-6 item" data-type="subject"><div class="group-card">
+          <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-subject">Subject</span><span class="meta">👥 2/4 members</span></div>
+          <h6>CN Lab Group B</h6>
+          <small>Computer Networks Lab</small>
+          <p class="desc">Need 2 more members (CSE 3rd year) for CN lab report group.</p>
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="badge-skill">Branch &amp; Year Match ✔</span><button class="btn-primary-custom sm" onclick="joinGroup(this)">Request to Join</button>
+          </div>
+        </div></div>
+
+        <div class="col-md-6 item" data-type="project"><div class="group-card">
+          <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-project">Project</span><span class="meta">👥 3/5 members</span></div>
+          <h6>Web Dev Project</h6>
+          <small>Full Stack Development</small>
+          <p class="desc">Building a college event management portal. Need React developers.</p>
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="badge-skill">Skills Match ✔</span><button class="btn-primary-custom sm" onclick="joinGroup(this)">Request to Join</button>
+          </div>
+        </div></div>
+
+        <div class="col-md-6 item" data-type="hackathon"><div class="group-card">
+          <div class="d-flex justify-content-between mb-2"><span class="group-type-badge type-hackathon">Hackathon</span><span class="meta">👥 4/6 members</span></div>
+          <h6>Hackathon Team – TechFest</h6>
+          <small>TechFest 2024</small>
+          <p class="desc">Open spots for CSE students. IoT / Embedded systems theme.</p>
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="badge-skill">Branch Match ✔</span><button class="btn-primary-custom sm" onclick="joinGroup(this)">Request to Join</button>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="modal" onclick="if (event.target === this) this.classList.remove('show')">
+    <div class="box">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Create New Group</h5>
+        <button onclick="modal.classList.remove('show')" style="background:none;border:none;font-size:1.4rem;color:#6c757d">&times;</button>
+      </div>
+      <form id="form" onsubmit="createGroup(event)">
+        <div class="mb-3"><label class="form-label">Group Name *</label>
+          <input required id="gname" class="form-control" placeholder="e.g. OS Project Group" /></div>
+        <div class="mb-3"><label class="form-label">Type *</label>
+          <select required class="form-select"><option>Project</option><option>Subject</option><option>Hackathon</option><option>Other</option></select></div>
+        <div class="mb-3"><label class="form-label">Subject / Event Name</label>
+          <input class="form-control" placeholder="e.g. Database Management Systems" /></div>
+        <div class="mb-3"><label class="form-label">Professor / Mentor</label>
+          <input class="form-control" placeholder="e.g. Prof. Meena Sharma" /></div>
+        <div class="row g-2 mb-3">
+          <div class="col-6"><label class="form-label">Required Branch</label>
+            <select class="form-select"><option value="">Any Branch</option><option>CSE</option><option>ECE</option><option>ME</option><option>CE</option><option>IT</option></select></div>
+          <div class="col-6"><label class="form-label">Required Year</label>
+            <select class="form-select"><option value="">Any Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+        </div>
+        <div class="mb-3"><label class="form-label">Max Members *</label>
+          <input required type="number" min="2" max="20" class="form-control" placeholder="e.g. 5" /></div>
+        <div class="mb-4"><label class="form-label">Description</label>
+          <textarea class="form-control" rows="3" placeholder="What is this group about? What will members do?"></textarea></div>
+        <div class="hint">💡 Nexora will automatically send join requests to students whose branch and year match your requirements.</div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn-primary-custom" style="padding:9px 22px">Create Group</button>
+          <button type="button" class="btn-outline-custom" style="padding:9px 22px" onclick="modal.classList.remove('show')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer class="nexora-footer">
-    <div class="container">
-      <strong style="color:var(--primary);">Nexora</strong> &nbsp;|&nbsp; College Collaboration Platform
-    </div>
+    <div class="container"><strong style="color:var(--primary);">Nexora</strong> &nbsp;|&nbsp; College Collaboration Platform</div>
   </footer>
 
-  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script type="text/babel">
-    const { useState } = React;
-
-    const myGroups = [
-      {
-        id: 1, name: "DBMS Project Group", type: "project",
-        subject: "Database Management Systems", prof: "Prof. Meena Sharma",
-        members: 4, maxMembers: 5, leader: "Riya Sharma",
-        desc: "Working on a mini ERP system for the DBMS course project.",
-        deadline: "Dec 10, 2024"
-      },
-      {
-        id: 2, name: "AI Club Members", type: "other",
-        subject: "Artificial Intelligence Club", prof: "Student Club",
-        members: 12, maxMembers: 20, leader: "Arjun Patel",
-        desc: "Weekly meetings to explore AI/ML topics and projects.",
-        deadline: "Ongoing"
-      },
-      {
-        id: 3, name: "Smart India Hackathon Team", type: "hackathon",
-        subject: "SIH 2024", prof: "Mentor: Prof. Rajan",
-        members: 6, maxMembers: 6, leader: "Riya Sharma",
-        desc: "Team for Smart India Hackathon 2024 — Healthcare domain.",
-        deadline: "Dec 20, 2024"
-      },
-      {
-        id: 4, name: "OS Assignment Group", type: "subject",
-        subject: "Operating Systems", prof: "Prof. Kumar Verma",
-        members: 3, maxMembers: 4, leader: "Sahil Joshi",
-        desc: "Group for OS mini project on process scheduling simulation.",
-        deadline: "Nov 30, 2024"
-      },
-    ];
-
-    const discoverGroups = [
-      {
-        id: 5, name: "CN Lab Group B", type: "subject",
-        subject: "Computer Networks Lab", prof: "Prof. Leena Shah",
-        members: 2, maxMembers: 4, leader: "Priya Nair",
-        desc: "Need 2 more members (CSE 3rd year) for CN lab report group.",
-        match: "Branch & Year Match ✔"
-      },
-      {
-        id: 6, name: "Web Dev Project", type: "project",
-        subject: "Full Stack Development", prof: "Prof. Amit Roy",
-        members: 3, maxMembers: 5, leader: "Dev Kapoor",
-        desc: "Building a college event management portal. Need React developers.",
-        match: "Skills Match ✔"
-      },
-      {
-        id: 7, name: "Hackathon Team – TechFest", type: "hackathon",
-        subject: "TechFest 2024", prof: "Event Team",
-        members: 4, maxMembers: 6, leader: "Ananya Mehra",
-        desc: "Open spots for CSE students. IoT / Embedded systems theme.",
-        match: "Branch Match ✔"
-      },
-    ];
-
-    const inviteRequests = [
-      {
-        id: 1, groupName: "DSA Study Circle", from: "Rohan Gupta", type: "subject",
-        desc: "DSA revision group for placement prep. 3rd year CSE.",
-        match: "Branch & Year Match"
-      },
-      {
-        id: 2, groupName: "Mini Project – MN301", from: "Sneha Jain", type: "project",
-        desc: "MN301 course mini project group. Need one more member.",
-        match: "Branch Match"
-      },
-    ];
-
-    const typeClass = { project: "type-project", hackathon: "type-hackathon", subject: "type-subject", other: "type-other" };
-    const typeLabel = { project: "Project", hackathon: "Hackathon", subject: "Subject", other: "Other" };
-
-    function GroupsPage() {
-      const [activeTab, setActiveTab] = useState("mine");
-      const [showModal, setShowModal] = useState(false);
-      const [invites, setInvites] = useState(inviteRequests);
-      const [joined, setJoined] = useState({});
-      const [newGroup, setNewGroup] = useState({
-        name:"", type:"project", subject:"", prof:"", maxMembers:"", desc:"", branch:"", year:""
-      });
-      const [searchTerm, setSearchTerm] = useState("");
-      const [filterType, setFilterType] = useState("all");
-
-      function acceptInvite(id) {
-        setInvites(invites.filter(r => r.id !== id));
-      }
-
-      function declineInvite(id) {
-        setInvites(invites.filter(r => r.id !== id));
-      }
-
-      function joinGroup(id) {
-        setJoined({...joined, [id]: true});
-      }
-
-      function handleCreate(e) {
-        e.preventDefault();
-        setShowModal(false);
-        alert("Group \"" + newGroup.name + "\" created! Nexora will send match requests to eligible students.");
-        setNewGroup({name:"", type:"project", subject:"", prof:"", maxMembers:"", desc:"", branch:"", year:""});
-      }
-
-      const filteredDiscover = discoverGroups.filter(g => {
-        const matchSearch = g.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                            g.desc.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchType = filterType === "all" || g.type === filterType;
-        return matchSearch && matchType;
-      });
-
-      return (
-        <div className="container py-4">
-
-          <div className="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
-            <h4 className="fw-bold mb-0" style={{color:"var(--text-dark)"}}>Groups</h4>
-            <button
-              className="btn-primary-custom"
-              style={{padding:"9px 20px"}}
-              onClick={() => setShowModal(true)}
-            >
-              + Create New Group
-            </button>
-          </div>
-
-          {invites.length > 0 && (
-            <div className="nexora-card mb-3">
-              <h6 className="fw-bold mb-3">
-                📬 Group Invites
-                <span className="notif-dot"></span>
-              </h6>
-              {invites.map(inv => (
-                <div key={inv.id} className="invite-card">
-                  <div className="invite-info">
-                    <h6>{inv.groupName}</h6>
-                    <p>From: {inv.from} &nbsp;·&nbsp; <span className="badge-skill">{inv.match}</span></p>
-                    <p style={{marginTop:"4px"}}>{inv.desc}</p>
-                  </div>
-                  <div className="d-flex gap-2 align-items-center flex-wrap">
-                    <button
-                      className="btn-primary-custom"
-                      style={{padding:"6px 16px", fontSize:"0.85rem"}}
-                      onClick={() => acceptInvite(inv.id)}
-                    >
-                      Accept
-                    </button>
-                    <button
-                      className="btn-outline-custom"
-                      style={{padding:"6px 16px", fontSize:"0.85rem"}}
-                      onClick={() => declineInvite(inv.id)}
-                    >
-                      Decline
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <ul className="nav nexora-tabs mb-4">
-            <li className="nav-item">
-              <button
-                className={"nav-link " + (activeTab === "mine" ? "active" : "")}
-                onClick={() => setActiveTab("mine")}
-                style={{background:"none",border:"none"}}
-              >
-                My Groups ({myGroups.length})
-              </button>
-            </li>
-            <li className="nav-item">
-              <button
-                className={"nav-link " + (activeTab === "discover" ? "active" : "")}
-                onClick={() => setActiveTab("discover")}
-                style={{background:"none",border:"none"}}
-              >
-                Discover Groups
-              </button>
-            </li>
-          </ul>
-
-          {activeTab === "mine" && (
-            <div className="row g-3">
-              {myGroups.map(g => (
-                <div key={g.id} className="col-md-6">
-                  <div className="group-card">
-                    <div className="d-flex align-items-start justify-content-between mb-2">
-                      <span className={"group-type-badge " + typeClass[g.type]}>{typeLabel[g.type]}</span>
-                      <span style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>
-                        👥 {g.members}/{g.maxMembers}
-                      </span>
-                    </div>
-                    <h6>{g.name}</h6>
-                    <small>{g.subject}</small><br />
-                    <small style={{color:"var(--text-muted)"}}>{g.prof}</small>
-                    <p style={{fontSize:"0.88rem",marginTop:"8px",marginBottom:"8px",color:"var(--text-muted)"}}>
-                      {g.desc}
-                    </p>
-                    <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                      <span className="deadline-badge">⏰ {g.deadline}</span>
-                      <a href="group-detail.html" className="btn-primary-custom" style={{padding:"5px 14px",fontSize:"0.85rem"}}>
-                        Open Group →
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {activeTab === "discover" && (
-            <>
-              <div className="d-flex gap-2 mb-4 flex-wrap">
-                <input
-                  type="text"
-                  className="form-control"
-                  style={{maxWidth:"300px"}}
-                  placeholder="Search groups..."
-                  value={searchTerm}
-                  onChange={e => setSearchTerm(e.target.value)}
-                />
-                <select
-                  className="form-select"
-                  style={{maxWidth:"160px"}}
-                  value={filterType}
-                  onChange={e => setFilterType(e.target.value)}
-                >
-                  <option value="all">All Types</option>
-                  <option value="project">Project</option>
-                  <option value="subject">Subject</option>
-                  <option value="hackathon">Hackathon</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              {filteredDiscover.length === 0 && (
-                <div style={{color:"var(--text-muted)",textAlign:"center",padding:"40px 0"}}>
-                  No groups found matching your search.
-                </div>
-              )}
-
-              <div className="row g-3">
-                {filteredDiscover.map(g => (
-                  <div key={g.id} className="col-md-6">
-                    <div className="group-card">
-                      <div className="d-flex align-items-start justify-content-between mb-2">
-                        <span className={"group-type-badge " + typeClass[g.type]}>{typeLabel[g.type]}</span>
-                        <span style={{fontSize:"0.78rem",color:"var(--text-muted)"}}>
-                          👥 {g.members}/{g.maxMembers} members
-                        </span>
-                      </div>
-                      <h6>{g.name}</h6>
-                      <small>{g.subject}</small>
-                      <p style={{fontSize:"0.88rem",marginTop:"8px",marginBottom:"8px",color:"var(--text-muted)"}}>
-                        {g.desc}
-                      </p>
-                      <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                        <span className="badge-skill">{g.match}</span>
-                        {joined[g.id] ? (
-                          <span style={{color:"#2e7d32",fontWeight:600,fontSize:"0.85rem"}}>✔ Joined</span>
-                        ) : (
-                          <button
-                            className="btn-primary-custom"
-                            style={{padding:"5px 14px",fontSize:"0.85rem"}}
-                            onClick={() => joinGroup(g.id)}
-                          >
-                            Request to Join
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {showModal && (
-            <div
-              style={{
-                position:"fixed", inset:0, background:"rgba(0,0,0,0.35)",
-                display:"flex", alignItems:"center", justifyContent:"center", zIndex:1050, padding:"16px"
-              }}
-              onClick={e => { if (e.target === e.currentTarget) setShowModal(false); }}
-            >
-              <div style={{
-                background:"white", borderRadius:"12px", padding:"28px 24px",
-                width:"100%", maxWidth:"520px", maxHeight:"90vh", overflowY:"auto"
-              }}>
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h5 className="fw-bold mb-0">Create New Group</h5>
-                  <button
-                    onClick={() => setShowModal(false)}
-                    style={{background:"none",border:"none",fontSize:"1.4rem",cursor:"pointer",color:"#6c757d"}}
-                  >&times;</button>
-                </div>
-                <form onSubmit={handleCreate}>
-                  <div className="mb-3">
-                    <label className="form-label">Group Name *</label>
-                    <input required className="form-control" placeholder="e.g. OS Project Group"
-                      value={newGroup.name} onChange={e => setNewGroup({...newGroup, name:e.target.value})} />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">Type *</label>
-                    <select required className="form-select"
-                      value={newGroup.type} onChange={e => setNewGroup({...newGroup, type:e.target.value})}>
-                      <option value="project">Project</option>
-                      <option value="subject">Subject</option>
-                      <option value="hackathon">Hackathon</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">Subject / Event Name</label>
-                    <input className="form-control" placeholder="e.g. Database Management Systems"
-                      value={newGroup.subject} onChange={e => setNewGroup({...newGroup, subject:e.target.value})} />
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">Professor / Mentor</label>
-                    <input className="form-control" placeholder="e.g. Prof. Meena Sharma"
-                      value={newGroup.prof} onChange={e => setNewGroup({...newGroup, prof:e.target.value})} />
-                  </div>
-                  <div className="row g-2 mb-3">
-                    <div className="col-6">
-                      <label className="form-label">Required Branch</label>
-                      <select className="form-select"
-                        value={newGroup.branch} onChange={e => setNewGroup({...newGroup, branch:e.target.value})}>
-                        <option value="">Any Branch</option>
-                        <option>CSE</option>
-                        <option>ECE</option>
-                        <option>ME</option>
-                        <option>CE</option>
-                        <option>IT</option>
-                      </select>
-                    </div>
-                    <div className="col-6">
-                      <label className="form-label">Required Year</label>
-                      <select className="form-select"
-                        value={newGroup.year} onChange={e => setNewGroup({...newGroup, year:e.target.value})}>
-                        <option value="">Any Year</option>
-                        <option>1st Year</option>
-                        <option>2nd Year</option>
-                        <option>3rd Year</option>
-                        <option>4th Year</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="mb-3">
-                    <label className="form-label">Max Members *</label>
-                    <input required type="number" min="2" max="20" className="form-control"
-                      placeholder="e.g. 5"
-                      value={newGroup.maxMembers} onChange={e => setNewGroup({...newGroup, maxMembers:e.target.value})} />
-                  </div>
-                  <div className="mb-4">
-                    <label className="form-label">Description</label>
-                    <textarea className="form-control" rows="3"
-                      placeholder="What is this group about? What will members do?"
-                      value={newGroup.desc} onChange={e => setNewGroup({...newGroup, desc:e.target.value})}></textarea>
-                  </div>
-                  <div
-                    style={{background:"#f0f4ff",border:"1px solid #c5d5f5",borderRadius:"8px",padding:"10px 14px",fontSize:"0.85rem",color:"#4a6fa5",marginBottom:"16px"}}
-                  >
-                    💡 Nexora will automatically send join requests to students whose branch and year match your requirements.
-                  </div>
-                  <div className="d-flex gap-2">
-                    <button type="submit" className="btn-primary-custom" style={{padding:"9px 22px"}}>Create Group</button>
-                    <button type="button" className="btn-outline-custom" style={{padding:"9px 22px"}} onClick={() => setShowModal(false)}>Cancel</button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-
-        </div>
-      );
+  <script>
+    function showTab(name, btn) {
+      document.getElementById("mine").classList.toggle("d-none", name !== "mine");
+      document.getElementById("discover").classList.toggle("d-none", name !== "discover");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
     }
 
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<GroupsPage />);
-  </script>
+    function removeInvite(btn) {
+      btn.closest(".invite-card").remove();
+      if (!document.querySelector(".invite-card")) invites.classList.add("d-none");
+    }
 
+    function joinGroup(btn) {
+      btn.outerHTML = '<span style="color:#2e7d32;font-weight:600;font-size:0.85rem">✔ Joined</span>';
+    }
+
+    function filterGroups() {
+      const text = search.value.toLowerCase();
+      let shown = 0;
+      document.querySelectorAll(".item").forEach(card => {
+        const ok = card.textContent.toLowerCase().includes(text) &&
+                   (type.value === "all" || card.dataset.type === type.value);
+        card.classList.toggle("d-none", !ok);
+        if (ok) shown++;
+      });
+      empty.classList.toggle("d-none", shown > 0);
+    }
+
+    function createGroup(e) {
+      e.preventDefault();
+      modal.classList.remove("show");
+      alert('Group "' + gname.value + '" created! Nexora will send match requests to eligible students.');
+      form.reset();
+    }
+  </script>
 </body>
 </html>
